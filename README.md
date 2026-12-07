@@ -1,7 +1,8 @@
 # DriveEasy Rentals — Car Rental & Fleet Management System (CRFMS)
 
 **Course:** Software Design and Analysis (SDA) — Assignment 05 (Full-Stack Working Prototype)  
-**Student:** Abdul Khalique | **Roll No:** 25P-0565 | **Section:** BCS-3A | **Instructor:** Mr. Sameed Ur Rehman
+**Student:** Abdul Khalique | **Roll No:** 25P-0565 | **Section:** BCS-3A | **Instructor:** Mr. Sameed Ur Rehman  
+**Demo Videos (Google Drive):** [Watch System Demo & SOLID Code Walkthrough](https://drive.google.com/drive/folders/1uWtNLbip2lRFciV4ZApfpwlYn-13VCty?usp=sharing)
 
 ---
 
@@ -69,3 +70,11 @@ Open `http://localhost:5173` in your browser.
 4. **Driver Portal (`driver_ali`) & Fleet Analytics (`manager` / `admin`):**
    - Login as `driver_ali` -> Start trip (`EN_ROUTE`) and complete (`COMPLETED`).
    - Login as `admin` or `manager` -> View Recharts analytics, Maintenance Overdue blocking, GPS Telemetry, and export **PDF / Excel (`.xlsx`)** reports.
+
+---
+
+## 5. Core OOP & SOLID Design Modules
+
+- **Open/Closed Principle (OCP) — Polymorphic Billing:** Abstract `Charge` (`Charge.java`) is extended by `LateReturnCharge`, `FuelCharge`, `ExtraMileageCharge`, `TollTaxCharge`, and `InterBranchReturnCharge`. `Invoice` calculates totals polymorphically via `charge.calculate()` without modifying core billing logic.
+- **Liskov Substitution & Interface Segregation (LSP / ISP) — Vehicle Capabilities:** Abstract `Vehicle` (`Vehicle.java`) separates drive modes into `SelfDrivable` and `ChauffeurDriven` interfaces so `LuxuryCar` implements only `ChauffeurDriven`, safely excluding self-drive bookings.
+- **Dependency Inversion Principle (DIP) — Decoupled Notifications:** `BookingService` injects the `INotifier` interface via its constructor rather than coupling directly to concrete notification channels.
